@@ -26,6 +26,12 @@ brew bundle --file="$DOTFILES_DIR/Brewfile"
 echo "==> Linking config files..."
 "$DOTFILES_DIR/scripts/link.sh"
 
+# --- Display arrangement ---
+# Stagger display bottom edges so AeroSpace's hidden windows don't peek onto
+# neighbouring monitors. Re-runs at every AeroSpace startup too.
+echo "==> Checking display arrangement..."
+"$DOTFILES_DIR/aerospace/scripts/arrange-displays.py" || true
+
 # --- Services ---
 # Must run AFTER link.sh: borders and sketchybar read ~/.config/<name>/ at
 # launch, so starting them before the symlinks exist leaves them on built-in
