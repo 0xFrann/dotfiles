@@ -1,9 +1,10 @@
 start-at-login = true
 
-# Hidden workspaces are parked in a bottom corner of their monitor. If two
-# side-by-side displays share a bottom edge, those parked windows leak onto
-# the neighbour (title bars along its bottom). This staggers the bottoms; it
-# is a no-op when the arrangement is already fine. See the script for details.
+# Hidden workspaces are parked in a bottom corner of their monitor, and macOS
+# pulls windows back up if another display sits above that spot, so hidden
+# windows leak onto (or blink on) the neighbour. This arranges display bottoms
+# as a staircase stepping down left to right; it is a no-op when already fine.
+# See the script for the full explanation.
 after-startup-command = [
     'exec-and-forget ~/.config/aerospace/scripts/arrange-displays.py',
 ]
@@ -34,8 +35,8 @@ exec-on-workspace-change = [
 # workspaces 4-6 with 7-9. Indices are ordered left-to-right, so with the
 # laptop on the left: 1 = built-in, 2 = left external, 3 = right external.
 # Update the indices if the physical display arrangement changes.
-# Display bottoms must not line up (see arrange-displays.py), which is why the
-# right external sits 40px higher than the left one.
+# Display bottoms must step down left to right (see arrange-displays.py),
+# which is why the right external sits 50px lower than the left one.
 # Fallback to 'main' when an external monitor is disconnected.
 [workspace-to-monitor-force-assignment]
 1 = ['built-in', 'main']

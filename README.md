@@ -57,7 +57,7 @@ Dev tooling (node, pnpm, gh, docker, GPG signing, …) is separate — see [DEV-
 | `scripts/reload.sh`               | Reload AeroSpace, SketchyBar, and JankyBorders                 |
 | `scripts/link.sh`                 | Re-link config symlinks (called by `setup.sh`)                  |
 | `scripts/setup-google-calendar.sh` | Set up Google Calendar in SketchyBar (optional, see below)     |
-| `aerospace/scripts/arrange-displays.py` | Stagger monitor bottoms so hidden windows don't leak (see below) |
+| `aerospace/scripts/arrange-displays.py` | Step monitor bottoms down left→right so hidden windows don't leak (see below) |
 
 Run `scripts/switch-theme.sh` with no arguments to list available themes.
 
@@ -115,20 +115,31 @@ If something goes wrong, the bar shows a short error instead of the event name:
 ## Multi-monitor: hidden windows peeking onto another monitor
 
 **Symptom:** title bars of windows from a workspace that isn't showing (e.g.
-workspace 6 on the middle monitor) appear along the bottom edge of the
-neighbouring monitor.
+workspace 6 on the middle monitor) appear, or blink, along the bottom edge of
+the neighbouring monitor.
 
 **Cause:** AeroSpace hides inactive workspaces by parking their windows in a
-bottom corner of their monitor, almost entirely off screen. If two
-side-by-side displays have the same bottom edge, "off screen" is actually the
-neighbour. See [AeroSpace: proper monitor arrangement](https://nikitabobko.github.io/AeroSpace/guide#proper-monitor-arrangement).
+bottom corner of their monitor, almost entirely off screen. It prefers the
+bottom-right corner and falls back to bottom-left when another monitor sits
+past the bottom-right. macOS, though, always pulls a window back up so ~41px
+of its top stays on whatever display is above it. So if a neighbour sits
+above the parking spot, the hidden windows show on it (or AeroSpace and
+macOS fight over the position and the window blinks). See
+[AeroSpace: proper monitor arrangement](https://nikitabobko.github.io/AeroSpace/guide#proper-monitor-arrangement).
+
+**Rule:** going left to right, each display's bottom edge must be at least
+50px **lower** than its left neighbour's (a descending staircase). Then the
+middle monitor parks windows bottom-left, under the higher left neighbour,
+and the outer monitors park on their free outer side.
+
+> ⚠️ Raising the right monitor instead (bottoms stepping *up*) looks right on
+> paper but makes the hidden windows blink on it. Don't.
 
 **Fix (automatic):** `aerospace/scripts/arrange-displays.py` uses
-[`displayplacer`](https://github.com/jakehilborn/displayplacer) to raise a
-display by 40px whenever its bottom edge lines up with its left neighbour's.
-It runs from `setup.sh` and on every AeroSpace startup (`after-startup-command`),
-and does nothing when the arrangement is already fine. To run it by hand
-(e.g. after re-arranging displays in System Settings):
+[`displayplacer`](https://github.com/jakehilborn/displayplacer) to enforce the
+rule. It runs from `setup.sh` and on every AeroSpace startup
+(`after-startup-command`), and does nothing when the arrangement is already
+fine. To run it by hand (e.g. after re-arranging displays in System Settings):
 
 ```bash
 ~/.config/aerospace/scripts/arrange-displays.py --dry-run   # preview

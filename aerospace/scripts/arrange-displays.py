@@ -1,26 +1,38 @@
 #!/usr/bin/env python3
-"""Stagger display bottoms so AeroSpace's hidden windows don't leak.
+"""Arrange displays as a descending staircase so AeroSpace can hide windows.
 
 Why this exists
 ---------------
 AeroSpace does not use native macOS Spaces. To "hide" the windows of a
-workspace that is not visible, it moves them into a bottom corner of their
-monitor, leaving ~1px on screen and the rest off screen. If a neighbouring
-display sits right next to that corner (same bottom edge), the "off screen"
-area is actually the neighbour, so the hidden windows' title bars show up
-along the bottom of the other monitor.
+workspace that is not visible, it moves them to a bottom corner of their
+monitor (top-left of the window at the corner, the rest off screen). It picks
+bottom-right unless something is there, then bottom-left (see
+monitorToOptimalHideCorner in AeroSpace's layout/refresh.swift).
+
+macOS, however, never lets a window's top edge sit lower than ~41px above the
+bottom of the display under it: it pulls the window back up so its title bar
+stays reachable. So a parked window is only truly hidden if no *other*
+display sits in that corner's column within those ~41px.
+
+With displays side by side, the middle one has neighbours on both sides:
+  * Bottoms aligned (or the right one higher): AeroSpace parks to the right,
+    macOS pulls the window up onto the right neighbour -> title bars leak
+    along its bottom, or AeroSpace and macOS fight and the window blinks.
+  * Right neighbour LOWER: AeroSpace sees a monitor past the bottom-right
+    corner and parks to the bottom-left instead, under the left neighbour.
+    That is clean as long as the left neighbour's bottom is >= ~41px higher.
+
+So the rule is: going left to right, each display's bottom edge must be at
+least OFFSET px lower than its left neighbour's. The leftmost display hides
+to its free bottom-left, the rightmost to its free bottom-right.
 
 See: https://nikitabobko.github.io/AeroSpace/guide#proper-monitor-arrangement
 
-The fix is to arrange displays so that no two horizontally adjacent displays
-share a bottom edge. This script reads the current arrangement with
-`displayplacer`, walks the displays left to right, and for any neighbour
-whose bottom edge is within OFFSET px of the previous display's bottom, it
-raises that display by OFFSET px. The main display (origin 0,0) is never
-moved; its neighbour is moved instead.
-
-It is idempotent: if the arrangement is already fine it does nothing (no
-display flicker), so it is safe to run at every login.
+The script reads the current arrangement with `displayplacer`, lowers any
+display that breaks the rule (raising its left neighbour instead if the
+display is the main one at 0,0, which must not move), and applies it. It is
+idempotent: if the arrangement is already fine it does nothing (no flicker),
+so it is safe to run at every login.
 
 Usage: arrange-displays.py [--dry-run]
 """
@@ -30,7 +42,7 @@ import shutil
 import subprocess
 import sys
 
-OFFSET = 40  # px; any gap > 0 works, a little extra is a safety margin
+OFFSET = 50  # px; must exceed macOS's ~41px keep-title-bar-visible clamp
 
 DRY_RUN = "--dry-run" in sys.argv
 
@@ -62,14 +74,17 @@ def main() -> int:
         # Only displays that actually touch side by side matter.
         if right["x"] != left["x"] + left["w"]:
             continue
-        if abs((left["y"] + left["h"]) - (right["y"] + right["h"])) >= OFFSET:
+        needed = (left["y"] + left["h"] + OFFSET) - (right["y"] + right["h"])
+        if needed <= 0:
             continue
-        mover = left if (right["x"], right["y"]) == (0, 0) else right
-        mover["y"] -= OFFSET
+        if (right["x"], right["y"]) == (0, 0):
+            left["y"] -= needed  # main display can't move; raise the left one
+        else:
+            right["y"] += needed
         changed = True
 
     if not changed:
-        print("Display arrangement OK: no adjacent displays share a bottom edge.")
+        print("Display arrangement OK: display bottoms step down left to right.")
         return 0
 
     new_args = [
@@ -78,7 +93,7 @@ def main() -> int:
     # Keep disabled screens in the command untouched.
     new_args += [a for a in screen_args if "enabled:false" in a]
 
-    print("Re-arranging displays to stagger bottom edges:")
+    print("Re-arranging displays so bottoms step down left to right:")
     for s in screens:
         print(f"  {s['w']}x{s['h']} at ({s['x']},{s['y']})")
     if DRY_RUN:

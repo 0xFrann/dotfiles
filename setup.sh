@@ -27,7 +27,7 @@ echo "==> Linking config files..."
 "$DOTFILES_DIR/scripts/link.sh"
 
 # --- Display arrangement ---
-# Stagger display bottom edges so AeroSpace's hidden windows don't peek onto
+# Step display bottoms down left to right so AeroSpace's hidden windows don't peek onto
 # neighbouring monitors. Re-runs at every AeroSpace startup too.
 echo "==> Checking display arrangement..."
 "$DOTFILES_DIR/aerospace/scripts/arrange-displays.py" || true
