@@ -122,20 +122,18 @@ def window_command():
     return "exec env " + command
 
 
-def open_window(run=common.run, iterm_installed=None):
-    """Open the window in iTerm2, else Terminal. Returns what worked or None.
+def open_window(run=common.run):
+    """Open the window in Terminal, else iTerm2. Returns what worked or None.
 
     A .command file opened with `open` needs no Automation permission, which
-    AppleScript does and which nobody is there to grant at night.
+    AppleScript does. Terminal goes first: iTerm2 did not reliably run the file
+    with nobody at the screen.
     """
-    if iterm_installed is None:
-        iterm_installed = any(os.path.isdir(os.path.expanduser(p)) for p in (
-            "/Applications/iTerm.app", "~/Applications/iTerm.app"))
     script = common.STATE_DIR / "open-window.command"
     common.STATE_DIR.mkdir(parents=True, exist_ok=True)
     script.write_text("#!/bin/sh\n%s\n" % window_command(), encoding="utf-8")
     script.chmod(0o700)
-    for app in (["iTerm"] if iterm_installed else []) + ["Terminal"]:
+    for app in ("Terminal", "iTerm"):
         result = run(["/usr/bin/open", "-a", app, str(script)], timeout=60)
         if result.returncode == 0:
             return app

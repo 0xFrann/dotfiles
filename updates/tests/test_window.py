@@ -258,14 +258,15 @@ class RunTests(StateDir):
         self.assertIsNone(loaded["reports"]["env"])
         self.assertEqual(loaded["problems"]["env"], "x")
 
-    def test_window_falls_back_to_terminal(self):
+    def test_window_falls_back_to_iterm(self):
         calls = []
 
         def fake(argv, **_):
             calls.append(argv)
             return completed(1 if len(calls) == 1 else 0)
 
-        self.assertEqual(run.open_window(fake, True), "Terminal")
+        self.assertEqual(run.open_window(fake), "iTerm")
+        self.assertEqual(calls[0][2], "Terminal")
 
 
 def ps(*rows):

@@ -1,7 +1,7 @@
 # Actualizaciones semanales
 
 Dos tandas: `env_batch.py` (Homebrew y herramientas) y `dev_batch.py` (repos de
-`~/dev`). Al terminar se abre una ventana en iTerm2 (o Terminal) con los
+`~/dev`). Al terminar se abre una ventana en Terminal (o iTerm2) con los
 resultados, las acciones manuales, los proyectos que se pueden archivar y los
 issues `pendiente`. **Sin `--apply` todo es simulación.**
 
