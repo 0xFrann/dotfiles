@@ -11,3 +11,6 @@ sketchybar/google_calendar_config.json
 sketchybar/secrets/
 sketchybar/.venv/
 sketchybar/plugins/__pycache__/
+
+# Weekly updates
+updates/**/__pycache__/

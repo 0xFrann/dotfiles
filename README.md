@@ -53,6 +53,7 @@ Dev tooling (node, pnpm, docker, GPG signing, …) is separate — see [DEV-SETU
 | Script                            | Usage                                                           |
 | --------------------------------- | --------------------------------------------------------------- |
 | `scripts/switch-theme.sh <theme>` | Switch color theme across all tools                             |
+| `updates/run.py` | Weekly updates window, dry run unless `--apply` (see [updates/README.md](updates/README.md)) |
 | `scripts/reload.sh`               | Reload AeroSpace, SketchyBar, and JankyBorders                 |
 | `scripts/link.sh`                 | Re-link config symlinks (called by `setup.sh`)                  |
 | `scripts/setup-google-calendar.sh` | Set up Google Calendar in SketchyBar (optional, see below)     |

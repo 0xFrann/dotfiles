@@ -25,7 +25,7 @@ echo "Linking dotfiles from $DOTFILES_DIR -> $CONFIG_DIR"
 
 for dir in "$DOTFILES_DIR"/*/; do
   name="$(basename "$dir")"
-  [[ "$name" =~ ^(claude|iterm2|scripts|themes|zsh)$ ]] && continue
+  [[ "$name" =~ ^(claude|iterm2|scripts|themes|updates|zsh)$ ]] && continue
   target="$CONFIG_DIR/$name"
 
   if [ -L "$target" ]; then
