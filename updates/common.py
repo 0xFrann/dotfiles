@@ -22,9 +22,11 @@ NOTIFY = "notify"  # deliberately not updated automatically
 SKIPPED = "skipped"
 
 
-def run(argv, cwd=None, timeout=600, env=None):
+def run(argv, cwd=None, timeout=600, env=None, inherit_env=True):
     """Run without a shell or stdin. Never raises: returns CompletedProcess."""
-    full_env = dict(os.environ, GIT_TERMINAL_PROMPT="0", CI="1", **(env or {}))
+    base = os.environ if inherit_env else {}
+    full_env = dict(base, GIT_TERMINAL_PROMPT="0", CI="1")
+    full_env.update(env or {})
     full_env["PATH"] = full_env.get("PATH", "") + ":/opt/homebrew/bin:/usr/local/bin"
     try:
         return subprocess.run(
@@ -80,12 +82,14 @@ class Report:
     def save(self):
         STATE_DIR.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.data, indent=2, ensure_ascii=False))
+        tmp.write_text(json.dumps(self.data, indent=2, ensure_ascii=False),
+                       encoding="utf-8")
         os.replace(tmp, self.path)
 
 
 def load_report(batch):
     try:
-        return json.loads((STATE_DIR / ("report-%s.json" % batch)).read_text())
+        return json.loads(
+            (STATE_DIR / ("report-%s.json" % batch)).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
