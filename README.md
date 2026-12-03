@@ -58,6 +58,8 @@ Dev tooling (node, pnpm, gh, docker, GPG signing, …) is separate — see [DEV-
 | `scripts/link.sh`                 | Re-link config symlinks (called by `setup.sh`)                  |
 | `scripts/setup-google-calendar.sh` | Set up Google Calendar in SketchyBar (optional, see below)     |
 | `aerospace/scripts/arrange-displays.py` | Step monitor bottoms down left→right so hidden windows don't leak (see below) |
+| `aerospace/scripts/session-layout.py` | Restore windows to their workspaces after a reboot; saves the layout hourly (automatic, state in `~/.local/state/aerospace/`) |
+| `sketchybar/plugins/monitor_watch.sh` | Reload SketchyBar when monitors are added or removed (log in `~/.local/state/aerospace/monitors.log`) |
 
 Run `scripts/switch-theme.sh` with no arguments to list available themes.
 

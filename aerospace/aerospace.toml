@@ -7,6 +7,8 @@ start-at-login = true
 # See the script for the full explanation.
 after-startup-command = [
     'exec-and-forget ~/.config/aerospace/scripts/arrange-displays.py',
+    # Restores the saved workspace layout after a reboot, then saves it hourly
+    'exec-and-forget ~/.config/aerospace/scripts/session-layout.py',
 ]
 
 enable-normalization-flatten-containers = true
