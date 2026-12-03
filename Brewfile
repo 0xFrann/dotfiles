@@ -1,5 +1,6 @@
 tap "nikitabobko/tap"
 tap "FelixKratz/formulae"
+tap "stablyai/orca"
 
 brew "borders"
 brew "displayplacer"
@@ -10,10 +11,10 @@ brew "sketchybar"
 brew "spicetify-cli"
 
 cask "nikitabobko/tap/aerospace"
-cask "cursor"
 cask "iterm2"
 cask "raycast"
 cask "spotify"
+cask "stablyai/orca/orca"
 
 cask "font-fira-code"
 cask "font-fira-code-nerd-font"

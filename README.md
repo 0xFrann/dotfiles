@@ -9,7 +9,7 @@
 | [AeroSpace](https://github.com/nikitabobko/AeroSpace)  | Tiling window manager (i3-like keybinds)                        |
 | [JankyBorders](https://github.com/FelixKratz/JankyBorders) | Colored borders on the focused window                       |
 | [SketchyBar](https://github.com/FelixKratz/SketchyBar) | Custom menu bar with workspaces, system info, app icons, optional next calendar event |
-| [Cursor](https://cursor.sh)                            | Editor (VSCode fork) with settings, keybindings, and extensions |
+| [Orca](https://orca.dev)                                | IDE for orchestrating coding agents                             |
 | [iTerm2](https://iterm2.com)                           | Terminal with color scheme presets                              |
 | [Raycast](https://raycast.com)                         | Spotlight replacement with extensions and custom commands        |
 | [Spicetify](https://spicetify.app)                     | Spotify client customization (themes, extensions, marketplace)  |

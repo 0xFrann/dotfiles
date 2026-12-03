@@ -24,7 +24,7 @@ xcode-select -p      # should print /Library/Developer/CommandLineTools
 ```
 
 **3. Clone the dotfiles and run the ricing setup** — installs Homebrew, then everything in `Brewfile`
-(AeroSpace, SketchyBar, JankyBorders, Cursor, iTerm2, Raycast, Spotify, fonts), and links `~/.zshrc` + `~/.config/*`:
+(AeroSpace, SketchyBar, JankyBorders, Orca, iTerm2, Raycast, Spotify, fonts), and links `~/.zshrc` + `~/.config/*`:
 
 ```bash
 git clone https://github.com/0xFrann/dotfiles.git ~/dotfiles && cd ~/dotfiles && ./setup.sh
@@ -51,7 +51,7 @@ node -v && pnpm -v && bun -v && gh auth status
 mkdir -p ~/dev && gh repo clone 0xFrann/cv ~/Documents/cv
 ```
 
-**9. Sign in to Raycast, Cursor, Claude Code (`claude`)** and pick a theme with `scripts/switch-theme.sh`.
+**9. Sign in to Raycast, Orca, Claude Code (`claude`)** and pick a theme with `scripts/switch-theme.sh`.
 
 ## Programs
 
@@ -71,7 +71,7 @@ mkdir -p ~/dev && gh repo clone 0xFrann/cv ~/Documents/cv
 | `mkcert` | brew | local HTTPS certs for dev servers |
 | `typst` | brew | build the CV (`0xFrann/cv`) |
 | `gnupg` + `pinentry-mac` | brew | commit signing (see GPG section) |
-| Cursor | cask (already in `Brewfile`) | editor |
+| Orca | cask (already in `Brewfile`) | IDE for coding agents |
 | Visual Studio Code | cask `visual-studio-code` | second editor |
 | iTerm2 | cask (already in `Brewfile`) | terminal |
 | Docker Desktop | cask `docker-desktop` | containers (`docker`, `docker compose`, `kubectl`) |
