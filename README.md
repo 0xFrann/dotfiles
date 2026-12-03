@@ -46,7 +46,7 @@ cd ~/dotfiles
 
 > **Note:** Sign into Raycast to sync your settings.
 
-Dev tooling (node, pnpm, gh, docker, GPG signing, …) is separate — see [DEV-SETUP.md](DEV-SETUP.md) for the list and the one-liner.
+Dev tooling (node, pnpm, docker, GPG signing, …) is separate — see [DEV-SETUP.md](DEV-SETUP.md) for the list and the one-liner.
 
 ## Scripts
 
