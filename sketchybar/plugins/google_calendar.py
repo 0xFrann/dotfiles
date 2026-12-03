@@ -4,7 +4,8 @@
 SketchyBar runs this on a timer. One-time setup: ./scripts/setup-google-calendar.sh
 
 Output: label, or label<TAB>count when there are remaining events today.
-On errors, prints a short ⚠ label so the bar shows what went wrong."""
+A second line "holiday" means the label includes a holiday (the bar shows a
+dismiss button). On errors, prints a short ⚠ label so the bar shows what went wrong."""
 
 from __future__ import annotations
 
@@ -61,6 +62,19 @@ def _cred_paths() -> tuple[Path, Path]:
 
 def _config_path() -> Path:
     return _config_dir() / "google_calendar_config.json"
+
+
+def _holiday_dismissed_path() -> Path:
+    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+    return cache / "sketchybar" / "holiday_dismissed"
+
+
+def _holidays_dismissed_on(day) -> bool:
+    """True if the dismiss button was clicked on `day` (file holds an ISO date)."""
+    try:
+        return _holiday_dismissed_path().read_text(encoding="utf-8").strip() == day.isoformat()
+    except OSError:
+        return False
 
 
 def _load_exclude_set() -> set[str]:
@@ -372,9 +386,13 @@ def main() -> None:
     try:
         service = build("calendar", "v3", credentials=creds, cache_discovery=False)
         events, holidays = _fetch_events_today(service, local_tz, exclude, exclude_prefixes)
+        if _holidays_dismissed_on(now.date()):
+            holidays = []
         label, count = _pick_label(events, now, holidays)
         if count is None:
             print(label, end="")
+            if holidays:
+                print("\nholiday", end="")
         else:
             print(f"{label}\t{count}", end="")
     except _CalendarAPIError as e:

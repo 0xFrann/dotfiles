@@ -12,8 +12,16 @@ py="$CFG/plugins/google_calendar.py"
 # Show a temporary loading text while fetching events.
 sketchybar --set next_event label="Loading..."
 
-line="$("$CAL_PY" "$py" || true)"
+out="$("$CAL_PY" "$py" || true)"
+line="${out%%$'\n'*}"
 [[ -z "$line" ]] && line="—"
+
+# Second line "holiday" means the label shows a holiday: offer the dismiss button.
+if [[ "$out" == *$'\n'holiday ]]; then
+  sketchybar --set next_event_dismiss drawing=on
+else
+  sketchybar --set next_event_dismiss drawing=off
+fi
 
 if [[ "$line" == *$'\t'* ]]; then
   label="${line%%$'\t'*}"

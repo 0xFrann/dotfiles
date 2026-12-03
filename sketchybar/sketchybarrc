@@ -53,7 +53,20 @@ sketchybar --add item next_event center \
     click_script="$PLUGIN_DIR/google_calendar_auth.sh" \
     --subscribe next_event system_woke
 
-sketchybar --add bracket next_event_b next_event_meta next_event \
+# Shown by calendar.sh only while a holiday is displayed; hides it for today
+sketchybar --add item next_event_dismiss center \
+    --set next_event_dismiss \
+    drawing=off \
+    icon="󰅖" \
+    icon.font="$NERD_FONT:Bold:$LABEL_SIZE_SM" \
+    icon.color=0x99ebdbb2 \
+    icon.padding_left=0 \
+    icon.padding_right=10 \
+    label.drawing=off \
+    background.drawing=off \
+    click_script="$PLUGIN_DIR/dismiss_holiday.sh"
+
+sketchybar --add bracket next_event_b next_event_meta next_event next_event_dismiss \
     --set next_event_b \
     background.color=$BRACKET_BG_COLOR \
     background.drawing=on \
