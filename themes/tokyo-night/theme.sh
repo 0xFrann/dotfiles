@@ -8,10 +8,6 @@ ACCENT_COLOR="0xff7aa2f7"
 TEXT_COLOR="0xffc0caf5"
 BRACKET_BG_COLOR="0xaa16161e"
 
-# Cursor / VSCode
-CURSOR_THEME="Tokyo Night"
-CURSOR_EXTENSION="enkia.tokyo-night"
-
 # JankyBorders (0xAARRGGBB)
 BORDER_ACTIVE_COLOR="0xff7aa2f7"
 

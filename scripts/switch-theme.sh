@@ -78,15 +78,6 @@ if command -v borders &>/dev/null; then
     echo "Borders: reloaded"
 fi
 
-# --- Cursor / VSCode ---
-SETTINGS="$DOTFILES_DIR/cursor/settings.json"
-sed -i '' "s/\"workbench\.colorTheme\": \".*\"/\"workbench.colorTheme\": \"$CURSOR_THEME\"/" "$SETTINGS"
-
-if [ -n "${CURSOR_EXTENSION:-}" ] && command -v cursor &>/dev/null; then
-    cursor --install-extension "$CURSOR_EXTENSION" --force 2>/dev/null &
-fi
-echo "Cursor: $CURSOR_THEME"
-
 # --- iTerm2 ---
 for ITERMCOLORS in "$THEME_DIR"/*.itermcolors; do
     [ -f "$ITERMCOLORS" ] || continue

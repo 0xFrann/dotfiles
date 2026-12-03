@@ -11,6 +11,7 @@
 | [SketchyBar](https://github.com/FelixKratz/SketchyBar) | Custom menu bar with workspaces, system info, app icons, optional next calendar event |
 | [Orca](https://orca.dev)                                | IDE for orchestrating coding agents                             |
 | [iTerm2](https://iterm2.com)                           | Terminal with color scheme presets                              |
+| [micro](https://micro-editor.github.io)              | Terminal editor (`$EDITOR`), mouse support                      |
 | [Raycast](https://raycast.com)                         | Spotlight replacement with extensions and custom commands        |
 | [Spicetify](https://spicetify.app)                     | Spotify client customization (themes, extensions, marketplace)  |
 | [Claude Code](https://claude.com/claude-code)          | Status line showing model, context use, and plan limits         |
@@ -24,7 +25,7 @@ Switch the entire stack between color themes with one command:
 - **Catppuccin Mocha**
 - **Tokyo Night**
 
-Each theme applies to JankyBorders, SketchyBar, Cursor, iTerm2, and Chrome.
+Each theme applies to JankyBorders, SketchyBar, iTerm2, and Chrome.
 
 ## Quick start
 
@@ -39,10 +40,9 @@ cd ~/dotfiles
 1. Installs [Homebrew](https://brew.sh) if missing
 2. Installs all packages, casks, and fonts via `Brewfile`
 3. Starts JankyBorders and SketchyBar
-4. Symlinks configs into `~/.config` and Cursor's config directory
-5. Installs Cursor extensions from `cursor/extensions.txt`
-6. Imports iTerm2 color presets
-7. Installs Spicetify with Marketplace (pick a theme inside Spotify)
+4. Symlinks configs into `~/.config`
+5. Imports iTerm2 color presets
+6. Installs Spicetify with Marketplace (pick a theme inside Spotify)
 
 > **Note:** Sign into Raycast to sync your settings.
 
@@ -53,7 +53,6 @@ Dev tooling (node, pnpm, docker, GPG signing, …) is separate — see [DEV-SETU
 | Script                            | Usage                                                           |
 | --------------------------------- | --------------------------------------------------------------- |
 | `scripts/switch-theme.sh <theme>` | Switch color theme across all tools                             |
-| `scripts/sync-cursor.sh`          | Export currently installed Cursor extensions to `cursor/extensions.txt` |
 | `scripts/reload.sh`               | Reload AeroSpace, SketchyBar, and JankyBorders                 |
 | `scripts/link.sh`                 | Re-link config symlinks (called by `setup.sh`)                  |
 | `scripts/setup-google-calendar.sh` | Set up Google Calendar in SketchyBar (optional, see below)     |
@@ -176,7 +175,6 @@ model, and other in-app settings would be lost).
 - [AeroSpace guide](https://nikitabobko.github.io/AeroSpace/guide)
 - [JankyBorders docs](https://github.com/FelixKratz/JankyBorders#configuration)
 - [SketchyBar config reference](https://felixkratz.github.io/SketchyBar/config/bar)
-- [Cursor docs](https://docs.cursor.sh)
 - [iTerm2 docs](https://iterm2.com/documentation.html)
 - [Raycast manual](https://manual.raycast.com)
 - [Spicetify docs](https://spicetify.app/docs/getting-started)
@@ -229,7 +227,6 @@ dotfiles/
 ├── scripts/
 │   ├── link.sh               # Symlink configs
 │   ├── switch-theme.sh       # Theme switcher
-│   ├── sync-cursor.sh        # Export Cursor extensions
 │   └── setup-google-calendar.sh  # Google Calendar setup (optional)
 ├── aerospace/
 │   ├── aerospace.toml         # Window manager config
@@ -241,10 +238,6 @@ dotfiles/
 │   ├── sketchybarrc           # Bar config
 │   ├── theme.sh               # Active theme + style tokens (auto-generated)
 │   └── plugins/               # Bar item scripts (incl. google_calendar.py)
-├── cursor/
-│   ├── settings.json          # Editor settings
-│   ├── keybindings.json       # Keybindings
-│   └── extensions.txt         # Extension list
 └── themes/
     ├── gruvbox/
     ├── nord/

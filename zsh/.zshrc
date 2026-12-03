@@ -9,7 +9,7 @@ ZSH_THEME="robbyrussell"
 plugins=(git)
 source "$ZSH/oh-my-zsh.sh"
 
-export EDITOR="cursor --wait"
+export EDITOR="micro"
 
 # nvm (installed via brew)
 export NVM_DIR="$HOME/.nvm"

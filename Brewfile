@@ -7,6 +7,7 @@ brew "displayplacer"
 brew "gh"      # git/config uses it as the GitHub credential helper
 brew "git-lfs" # git/config declares the LFS filter as required
 brew "jq"
+brew "micro"   # $EDITOR: terminal editor with mouse support
 brew "sketchybar"
 brew "spicetify-cli"
 
