@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 PERCENTAGE="$(pmset -g batt | grep -Eo "\d+%" | cut -d% -f1)"
 CHARGING="$(pmset -g batt | grep 'AC Power')"
@@ -25,4 +25,6 @@ fi
 
 # The item invoking this script (name $NAME) will get its icon and label
 # updated with the current battery status
-sketchybar --set "$NAME" icon="$ICON" label="${PERCENTAGE}%"
+source "$CONFIG_DIR/plugins/set_percent.sh"
+sketchybar --set "$NAME" icon="$ICON"
+set_percent "$NAME" "$PERCENTAGE" 40

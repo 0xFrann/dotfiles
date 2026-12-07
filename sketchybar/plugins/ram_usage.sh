@@ -23,4 +23,5 @@ fi
 PCT=$(( USED * 100 / TOTAL ))
 [ "$PCT" -gt 100 ] && PCT=100
 
-sketchybar --set "$NAME" label="${PCT}%"
+source "$CONFIG_DIR/plugins/set_percent.sh"
+set_percent "$NAME" "$PCT" 36

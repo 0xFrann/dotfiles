@@ -5,4 +5,5 @@
 
 SSD_USAGE=$(/bin/df -k / | /usr/bin/awk 'NR == 2 { printf "%d", ($2 - $4) * 100 / $2 + 0.5 }')
 
-sketchybar --set "$NAME" label="${SSD_USAGE:-?}%"
+source "$CONFIG_DIR/plugins/set_percent.sh"
+set_percent "$NAME" "${SSD_USAGE:-?}" 36
