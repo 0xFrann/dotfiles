@@ -24,7 +24,10 @@ fi
 
 [ "$SENDER" = "forced" ] && exit 0
 
-log "event $SENDER: $(monitors)"
+# Most display_change events (wake, sleep, resolution) leave the monitor set
+# as it is: only log the ones that differ from what the bar was built for
+current=$(monitors)
+[ "$current" != "$(cat "$KNOWN" 2>/dev/null)" ] && log "event $SENDER: $current"
 
 # One watcher at a time; drop a lock left behind by a killed run
 find "$LOCK" -maxdepth 0 -mmin +2 -exec rmdir {} \; 2>/dev/null

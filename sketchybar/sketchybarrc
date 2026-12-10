@@ -28,6 +28,14 @@ default=(
 )
 sketchybar --default "${default[@]}"
 
+# Hidden item: reload the bar when monitors are added or removed. Subscribed
+# first so that a later item hanging the config cannot leave it unwatched; the
+# init at the end records the monitors once the bar has finished loading.
+sketchybar --add item monitor_watch left \
+    --set monitor_watch drawing=off width=0 updates=on \
+    script="$PLUGIN_DIR/monitor_watch.sh" \
+    --subscribe monitor_watch display_change system_woke
+
 # Center — next calendar event today (see plugins/calendar.sh)
 sketchybar --add item next_event_meta center \
     --set next_event_meta \
@@ -259,11 +267,6 @@ for mid in $(aerospace list-monitors | cut -c1); do
         background.corner_radius=$BRACKET_RADIUS
 done
 
-# Hidden item: reload the bar when monitors are added or removed
 "$PLUGIN_DIR/monitor_watch.sh" init
-sketchybar --add item monitor_watch left \
-    --set monitor_watch drawing=off width=0 updates=on \
-    script="$PLUGIN_DIR/monitor_watch.sh" \
-    --subscribe monitor_watch display_change system_woke
 
 sketchybar --update
